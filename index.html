@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quantum Scanner - Détecteur Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo">QUANTUM <span class="cyan">SCANNER</span></div>
+            <div id="TimerDisplay" class="reflection-timer">RÉFLEXION : 0s</div>
+        </header>
+
+        <div class="layout">
+            <nav class="sidebar-modes">
+                <div class="mode-item active" onclick="selectMode('libre', this)">
+                    <div class="icon">♾️</div>
+                    <div class="text"><strong>LIBRE</strong><small>Interrogatoire infini</small></div>
+                </div>
+                <div class="mode-item" onclick="selectMode('fun', this)">
+                    <div class="icon">🎉</div>
+                    <div class="text"><strong>FUN</strong><small>Questions relax</small></div>
+                </div>
+                <div class="mode-item" onclick="selectMode('troll', this)">
+                    <div class="icon">😈</div>
+                    <div class="text"><strong>TROLL</strong><small>Dérangeant</small></div>
+                </div>
+                <div class="mode-item" onclick="selectMode('pression', this)">
+                    <div class="icon">🔥</div>
+                    <div class="text"><strong>PRESSION</strong><small>10s ou Échec</small></div>
+                </div>
+                <div class="mode-item" onclick="selectMode('chrono', this)">
+                    <div class="icon">⏱️</div>
+                    <div class="text"><strong>CHRONO</strong><small>Analyse du temps</small></div>
+                </div>
+            </nav>
+
+            <main class="question-zone">
+                <div class="card">
+                    <div id="CategoryTag" class="badge">SINCÉRITÉ</div>
+                    <h2 id="DisplayQuestion">Prêt pour l'analyse ?</h2>
+                    
+                    <div id="InputArea">
+                        <textarea id="UserInput" placeholder="Écrivez votre réponse ici..."></textarea>
+                        <p class="bio-status">ANALYSE BIOMÉTRIQUE EN COURS...</p>
+                        <button id="SubmitBtn" onclick="processAnalysis()" class="btn-validate">VALIDER LA RÉPONSE</button>
+                    </div>
+
+                    <div id="NextStepArea" style="display:none;">
+                        <button onclick="launchQuestion()" class="btn-ready">QUESTION SUIVANTE [PRÊT]</button>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="analysis-panel">
+                <h3>ANALYSE</h3>
+                <div class="stat-group">
+                    <label>VÉRITÉ : <span id="TruthVal">0%</span></label>
+                    <div class="track"><div id="BarTruth" class="fill truth"></div></div>
+                </div>
+                <div class="stat-group">
+                    <label>MENSONGE : <span id="LieVal">0%</span></label>
+                    <div class="track"><div id="BarLie" class="fill lie"></div></div>
+                </div>
+                <div class="stat-group">
+                    <label>HÉSITATION</label>
+                    <div class="track"><div id="BarHesitation" class="fill"></div></div>
+                </div>
+                <div class="stat-group">
+                    <label>CORRECTION</label>
+                    <div class="track"><div id="BarCorrection" class="fill"></div></div>
+                </div>
+
+                <div id="VerdictSticker" class="sticker-display"></div>
+            </aside>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
